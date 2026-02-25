@@ -1,18 +1,19 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Navbar from "./Navbar";
 import Home from "./pages/Home";
-import User from "./pages/User";
+import About from "./pages/About";
+import Contact from "./pages/Contact";
 
-function App() {
+export default function App() {
   return (
     <BrowserRouter>
+      <Navbar />
+      
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/user/:id" element={<User />} />
-        {/* Optional: 404 Page */}
-        <Route path="*" element={<h2>Page Not Found</h2>} />
+        <Route path="/about" element={<About />} />
+        <Route path="/contact" element={<Contact />} />
       </Routes>
     </BrowserRouter>
   );
 }
-
-export default App;
