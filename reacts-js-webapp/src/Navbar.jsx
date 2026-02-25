@@ -4,26 +4,35 @@ import "./Navbar.css";
 export default function Navbar() {
   return (
     <nav className="navbar">
+
+      {/* Active Link using CLASS NAME */}
       <NavLink 
         to="/" 
-        className={({ isActive }) => (isActive ? "link active" : "link")}
+        className={({ isActive }) => isActive ? "link active" : "link"}
       >
         Home
       </NavLink>
 
-      <NavLink 
-        to="/about" 
-        className={({ isActive }) => (isActive ? "link active" : "link")}
+      {/* Active Link using STYLE */}
+      <NavLink
+        to="/about"
+        style={({ isActive }) => ({
+          color: isActive ? "green" : "black",
+          fontWeight: isActive ? "bold" : "normal",
+        })}
+        className="link"
       >
         About
       </NavLink>
 
+      {/* Active Link using CLASS NAME */}
       <NavLink 
-        to="/contact"
-        className={({ isActive }) => (isActive ? "link active" : "link")}
+        to="/contact" 
+        className={({ isActive }) => isActive ? "link active" : "link"}
       >
         Contact
       </NavLink>
+
     </nav>
   );
 }
