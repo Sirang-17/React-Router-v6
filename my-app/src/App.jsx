@@ -1,26 +1,35 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import NavigationDemo from "./NavigationDemo";
-
+import Layout from "./components/Layout";
 import Home from "./pages/Home";
-import About from "./pages/About";
-import Contact from "./pages/Contact";
-import Login from "./pages/Login";
-import Profile from "./pages/Profile";
+import NotFound from "./pages/NotFound";
 
-export default function App() {
+import DashboardHome from "./pages/Dashboard/DashboardHome";
+import ProfileHome from "./pages/Dashboard/Profile/ProfileHome";
+import ProfileSettings from "./pages/Dashboard/Profile/ProfileSettings";
+import AnalyticsHome from "./pages/Dashboard/Analytics/AnalyticsHome";
+import Sales from "./pages/Dashboard/Analytics/Sales";
+
+function App() {
   return (
     <BrowserRouter>
-      <NavigationDemo />
-
       <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/contact" element={<Contact />} />
+        <Route path="/" element={<Layout />}>
+          <Route index element={<Home />} />
 
-        {/* Function Navigation Routes */}
-        <Route path="/login" element={<Login />} />
-        <Route path="/profile" element={<Profile />} />
+          <Route path="dashboard" element={<DashboardHome />}>
+            <Route path="profile" element={<ProfileHome />}>
+              <Route path="settings" element={<ProfileSettings />} />
+            </Route>
+            <Route path="analytics" element={<AnalyticsHome />}>
+              <Route path="sales" element={<Sales />} />
+            </Route>
+          </Route>
+
+          <Route path="*" element={<NotFound />} />
+        </Route>
       </Routes>
     </BrowserRouter>
   );
 }
+
+export default App;
