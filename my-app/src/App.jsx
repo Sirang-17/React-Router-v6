@@ -1,75 +1,46 @@
 import { useState } from "react";
+import CounterCard from "./CounterCard";
 
-export default function NotificationSystem() {
-  const [notifications, setNotifications] = useState([]);
-  const [isOpen, setIsOpen] = useState(false);
-
-  // Add new notification
-  const addNotification = () => {
-    const newNote = {
-      id: Date.now(),
-      text: "New message received!",
-      read: false,
-    };
-
-    // Using previous state (important)
-    setNotifications(prev => [...prev, newNote]);
-  };
-
-  // Toggle notification panel
-  const togglePanel = () => {
-    setIsOpen(prev => !prev);
-  };
-
-  // Mark all as read
-  const markAllRead = () => {
-    setNotifications(prev =>
-      prev.map(note => ({ ...note, read: true }))
-    );
-  };
-
-  // Clear notifications
-  const clearAll = () => {
-    setNotifications(() => []);
-  };
-
-  const unreadCount = notifications.filter(n => !n.read).length;
+function App() {
+  const [count, setCount] = useState(0);
 
   return (
-    <div style={{ padding: 20 }}>
-      <button onClick={addNotification}>
-        Add Notification
+    <div style={styles.page}>
+      <h1 style={styles.title}>🔄 Advanced Previous Props & State Demo</h1>
+
+      <button
+        style={styles.actionBtn}
+        onClick={() => setCount(count + 1)}
+      >
+        Increase Count (Parent Prop)
       </button>
 
-      <button onClick={togglePanel} style={{ marginLeft: 10 }}>
-        Notifications ({unreadCount})
-      </button>
-
-      {isOpen && (
-        <div
-          style={{
-            marginTop: 20,
-            padding: 10,
-            border: "1px solid #ccc",
-            width: 250
-          }}
-        >
-          <h3>Notifications</h3>
-
-          <button onClick={markAllRead}>Mark all as read</button>
-          <button onClick={clearAll} style={{ marginLeft: 10 }}>
-            Clear all
-          </button>
-
-          <ul>
-            {notifications.map(note => (
-              <li key={note.id} style={{ marginTop: 10 }}>
-                {note.text} {note.read ? "✓" : "•"}
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+      <CounterCard count={count} />
     </div>
   );
 }
+
+const styles = {
+  page: {
+    padding: "2rem",
+    fontFamily: "Inter, Arial",
+  },
+  title: {
+    marginBottom: "1.5rem",
+    fontSize: "2rem",
+    fontWeight: "700",
+  },
+  actionBtn: {
+    padding: "12px 24px",
+    fontSize: "16px",
+    background: "black",
+    color: "white",
+    border: "none",
+    borderRadius: "8px",
+    cursor: "pointer",
+    marginBottom: "20px",
+    transition: "transform .2s ease",
+  },
+};
+
+export default App;
