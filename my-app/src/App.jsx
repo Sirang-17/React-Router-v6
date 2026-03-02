@@ -1,57 +1,75 @@
-import React, { useState, useEffect } from "react";
-import EditUserForm from "./components/EditUserForm";
+import { useState } from "react";
 
-function App() {
-  const [users, setUsers] = useState([]);
-  const [selectedUser, setSelectedUser] = useState(null);
+export default function NotificationSystem() {
+  const [notifications, setNotifications] = useState([]);
+  const [isOpen, setIsOpen] = useState(false);
 
-  // Fetch initial users
-  useEffect(() => {
-    fetch("https://jsonplaceholder.typicode.com/users") // Sample API
-      .then(res => res.json())
-      .then(data => setUsers(data));
-  }, []);
+  // Add new notification
+  const addNotification = () => {
+    const newNote = {
+      id: Date.now(),
+      text: "New message received!",
+      read: false,
+    };
 
-  // Handle user update
-  const handleUpdateUser = async (id, updatedUser) => {
-    try {
-      const response = await fetch(`https://jsonplaceholder.typicode.com/users/${id}`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(updatedUser),
-      });
-
-      const data = await response.json();
-
-      // Update state locally
-      setUsers(users.map(user => (user.id === id ? data : user)));
-      alert("User updated successfully!");
-    } catch (error) {
-      console.error("Error updating user:", error);
-    }
+    // Using previous state (important)
+    setNotifications(prev => [...prev, newNote]);
   };
 
-  return (
-    <div style={{ padding: "2rem" }}>
-      <h1>Update Users with PUT Method</h1>
-      <ul>
-        {users.map(user => (
-          <li key={user.id}>
-            {user.name} ({user.email}){" "}
-            <button onClick={() => setSelectedUser(user)}>Edit</button>
-          </li>
-        ))}
-      </ul>
+  // Toggle notification panel
+  const togglePanel = () => {
+    setIsOpen(prev => !prev);
+  };
 
-      {selectedUser && (
-        <EditUserForm
-          user={selectedUser}
-          onUpdate={handleUpdateUser}
-          onClose={() => setSelectedUser(null)}
-        />
+  // Mark all as read
+  const markAllRead = () => {
+    setNotifications(prev =>
+      prev.map(note => ({ ...note, read: true }))
+    );
+  };
+
+  // Clear notifications
+  const clearAll = () => {
+    setNotifications(() => []);
+  };
+
+  const unreadCount = notifications.filter(n => !n.read).length;
+
+  return (
+    <div style={{ padding: 20 }}>
+      <button onClick={addNotification}>
+        Add Notification
+      </button>
+
+      <button onClick={togglePanel} style={{ marginLeft: 10 }}>
+        Notifications ({unreadCount})
+      </button>
+
+      {isOpen && (
+        <div
+          style={{
+            marginTop: 20,
+            padding: 10,
+            border: "1px solid #ccc",
+            width: 250
+          }}
+        >
+          <h3>Notifications</h3>
+
+          <button onClick={markAllRead}>Mark all as read</button>
+          <button onClick={clearAll} style={{ marginLeft: 10 }}>
+            Clear all
+          </button>
+
+          <ul>
+            {notifications.map(note => (
+              <li key={note.id} style={{ marginTop: 10 }}>
+                {note.text} {note.read ? "✓" : "•"}
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
     </div>
   );
 }
-
-export default App;
