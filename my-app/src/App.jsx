@@ -1,10 +1,10 @@
 import React from "react";
-import EnhancedUserForm from "./EnhancedUserForm";
+import DeleteUser from "./DeleteUser";
 
 function App() {
   return (
     <div>
-      <EnhancedUserForm />
+      <DeleteUser />
     </div>
   );
 }
