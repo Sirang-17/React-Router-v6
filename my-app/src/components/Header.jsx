@@ -1,13 +1,13 @@
-import { useGlobalContext } from "../context/GlobalContext";
+import { useAppContext } from "../context/AppContext";
 
 const Header = () => {
-  const { theme, toggleTheme } = useGlobalContext();
+  const { state } = useAppContext();
 
   return (
     <header>
-      <h1>Context API Full Example</h1>
-      <p>Current Theme: {theme}</p>
-      <button onClick={toggleTheme}>Toggle Theme</button>
+      <h1>Real Context API Example</h1>
+      <p>Current User: {state.user}</p>
+      <p>Theme: {state.theme}</p>
     </header>
   );
 };

@@ -1,15 +1,15 @@
 import Header from "./components/Header";
-import UserBox from "./components/UserBox";
-import CartBox from "./components/CartBox";
+import UserPanel from "./components/UserPanel";
+import Cart from "./components/Cart";
+import ThemeSwitcher from "./components/ThemeSwitcher";
 
 const App = () => {
   return (
     <div style={{ padding: "20px" }}>
       <Header />
-      <hr />
-      <UserBox />
-      <hr />
-      <CartBox />
+      <ThemeSwitcher />
+      <UserPanel />
+      <Cart />
     </div>
   );
 };
