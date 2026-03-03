@@ -1,46 +1,29 @@
 import { useState } from "react";
-import CounterCard from "./CounterCard";
+import UserTable from "./UserTable";
+import UserForm from "./UserForm";
 
 function App() {
-  const [count, setCount] = useState(0);
+  const [users, setUsers] = useState([
+    { id: 1, name: "John", email: "john@mail.com", role: "Admin" },
+    { id: 2, name: "Sara", email: "sara@mail.com", role: "Editor" },
+  ]);
+
+  const [selectedUser, setSelectedUser] = useState(null);
+
+  // Update user
+  const handleUpdate = (updatedUser) => {
+    setUsers(
+      users.map((u) => (u.id === updatedUser.id ? updatedUser : u))
+    );
+    setSelectedUser(null); // Close form after update
+  };
 
   return (
-    <div style={styles.page}>
-      <h1 style={styles.title}>🔄 Advanced Previous Props & State Demo</h1>
-
-      <button
-        style={styles.actionBtn}
-        onClick={() => setCount(count + 1)}
-      >
-        Increase Count (Parent Prop)
-      </button>
-
-      <CounterCard count={count} />
+    <div style={{ display: "flex", gap: "20px", padding: "20px" }}>
+      <UserTable users={users} onSelect={setSelectedUser} />
+      <UserForm selectedUser={selectedUser} onUpdate={handleUpdate} />
     </div>
   );
 }
-
-const styles = {
-  page: {
-    padding: "2rem",
-    fontFamily: "Inter, Arial",
-  },
-  title: {
-    marginBottom: "1.5rem",
-    fontSize: "2rem",
-    fontWeight: "700",
-  },
-  actionBtn: {
-    padding: "12px 24px",
-    fontSize: "16px",
-    background: "black",
-    color: "white",
-    border: "none",
-    borderRadius: "8px",
-    cursor: "pointer",
-    marginBottom: "20px",
-    transition: "transform .2s ease",
-  },
-};
 
 export default App;
