@@ -1,27 +1,52 @@
-import { useState } from "react";
-import UserContext from "./context/UserContext";
-import Child from "./components/Child";
+import { useState, useEffect, useMemo } from "react";
+import ProductList from "./components/ProductList";
+import ProductDashboard from "./components/notes/react-hooks-useEffect-useMemo-notes.jsx";
+
 
 function App() {
+  const [products, setProducts] = useState([]);
+  const [search, setSearch] = useState("");
+  const [count, setCount] = useState(0);
 
-  const [message, setMessage] = useState("Hello from Parent");
+  // --------------------
+  // useEffect → Fetch products ONCE
+  // --------------------
+  useEffect(() => {
+    console.log("useEffect: Fetching products...");
+    fetch("https://fakestoreapi.com/products")
+      .then(res => res.json())
+      .then(data => setProducts(data));
+  }, []);
 
-  const changeMessage = (data) => {
-    setMessage(data);
-  };
+  // --------------------
+  // useMemo → Filter products (Expensive calculation)
+  // --------------------
+  const filteredProducts = useMemo(() => {
+    console.log("useMemo: Filtering products...");
+    return products.filter(p =>
+      p.title.toLowerCase().includes(search.toLowerCase())
+    );
+  }, [search, products]);
 
   return (
-    <UserContext.Provider value={{ message, changeMessage }}>
-      
-      <div>
-        <h1>Parent Component</h1>
-        <p>{message}</p>
+    <div style={{ padding: "30px" }}>
+      <h1>🐴 Product Dashboard</h1>
 
-        <Child />
+      <input
+        type="text"
+        placeholder="Search product..."
+        value={search}
+        onChange={e => setSearch(e.target.value)}
+      />
 
-      </div>
+      <button onClick={() => setCount(count + 1)} style={{ marginLeft: "10px" }}>
+        Re-render Counter: {count}
+      </button>
 
-    </UserContext.Provider>
+      <ProductList products={filteredProducts} />
+      <ProductDashboard />
+    </div>
+    
   );
 }
 
